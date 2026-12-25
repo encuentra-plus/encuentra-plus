@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@theme {
+  --color-tinta: #14271d; --color-hoja: #0d6b47; --color-limon: #f4c430; --color-papel: #f5f6ef;
+  --font-display: "Bricolage Grotesque", sans-serif; --font-sans: "Source Sans 3", sans-serif;
+}
+body { @apply bg-papel text-tinta font-sans; }
+h1, h2, h3 { @apply font-display font-extrabold; }
+h1 { @apply text-3xl mb-3; } h2 { @apply text-xl mt-6 mb-2; }
+input, select, textarea { @apply w-full rounded-lg border border-tinta/25 bg-white px-3 py-2; }
+input[type=checkbox] { @apply w-auto; }
+:focus-visible { @apply outline-3 outline-limon; }
+.btn { @apply rounded-lg bg-hoja px-4 py-2 font-semibold text-white cursor-pointer disabled:opacity-50; }
+.btn2 { @apply rounded-lg border border-tinta/30 bg-white px-3 py-1.5 cursor-pointer; }
+.caja { @apply rounded-xl border border-tinta/15 bg-white p-4 mb-3; }

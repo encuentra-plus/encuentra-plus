@@ -1,0 +1,56 @@
+import { NavLink, Route, Routes, Link, useLocation } from 'react-router-dom';
+import { useAuth } from './auth';
+import { ContadorAvisos } from './components/ContadorAvisos';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { configured } from './lib/supabase';
+import { Privado } from './components/Privado';
+import { Inicio, Catalogo, Comparar } from './pages/Tienda';
+import Producto from './pages/Producto';
+import { Ingresar, Cuenta, Perfil, NuevaClave } from './pages/Cuenta';
+import MisProductos from './pages/MisProductos';
+import Muro from './pages/Muro';
+import Chat from './pages/Chat';
+import { Favoritos, Lista, Alertas, Avisos } from './pages/Personal';
+import Admin from './pages/Admin';
+
+export default function App() {
+  const { uid, admin } = useAuth();
+  const { pathname } = useLocation();
+  if (!configured) return <main className="mx-auto max-w-lg p-6"><h1>Falta conectar Supabase</h1><p>Define VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY. Los pasos están en README.md.</p></main>;
+  const links = [['/', 'Inicio'], ['/catalogo', 'Catálogo'], ['/comparar', 'Comparar'], ['/publicaciones', 'Publicaciones'], ['/consultas', 'Consultas'],
+    ...(uid ? [['/vender', 'Vender'], ['/chat', 'Chat'], ['/avisos', 'Avisos'], ['/favoritos', 'Favoritos'], ['/lista', 'Lista'], ['/alertas', 'Alertas'], ['/cuenta', 'Mi cuenta']] : [['/ingresar', 'Ingresar']]),
+    ...(admin ? [['/admin', 'Admin']] : [])];
+  return <>
+    <header className="bg-tinta text-white">
+      <div className="mx-auto max-w-5xl px-4 pt-3">
+        <Link to="/" className="font-display text-2xl font-extrabold">ENCUENTRA<span className="text-limon">+</span></Link>
+        <nav className="flex gap-4 overflow-x-auto py-2">{links.map(([to, t]) =>
+          <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `whitespace-nowrap border-b-4 pb-1 ${isActive ? 'border-limon' : 'border-transparent opacity-80'}`}>{t}{to === '/avisos' && uid && <ContadorAvisos uid={uid} />}</NavLink>)}</nav>
+      </div>
+    </header>
+    <main className="mx-auto max-w-5xl p-4">
+      <ErrorBoundary key={pathname}>
+      <Routes>
+        <Route path="/" element={<Inicio />} />
+        <Route path="/catalogo" element={<Catalogo />} />
+        <Route path="/comparar" element={<Comparar />} />
+        <Route path="/producto/:id" element={<Producto />} />
+        <Route path="/perfil/:id" element={<Perfil />} />
+        <Route path="/publicaciones" element={<Muro key="p" kind="publicacion" />} />
+        <Route path="/consultas" element={<Muro key="c" kind="consulta" />} />
+        <Route path="/ingresar" element={<Ingresar />} />
+        <Route path="/nueva-clave" element={<Privado><NuevaClave /></Privado>} />
+        <Route path="/cuenta" element={<Privado><Cuenta /></Privado>} />
+        <Route path="/vender" element={<Privado><MisProductos /></Privado>} />
+        <Route path="/chat/:id?" element={<Privado><Chat /></Privado>} />
+        <Route path="/avisos" element={<Privado><Avisos /></Privado>} />
+        <Route path="/favoritos" element={<Privado><Favoritos /></Privado>} />
+        <Route path="/lista" element={<Privado><Lista /></Privado>} />
+        <Route path="/alertas" element={<Privado><Alertas /></Privado>} />
+        <Route path="/admin" element={<Privado admin><Admin /></Privado>} />
+        <Route path="*" element={<p>Esta página no existe. <Link to="/" className="underline">Volver al inicio</Link></p>} />
+      </Routes>
+      </ErrorBoundary>
+    </main>
+  </>;
+}
