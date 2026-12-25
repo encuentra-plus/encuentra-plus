@@ -3,7 +3,7 @@ import { soles, type Product } from '../lib/types';
 
 export function Productos({ items }: { items: Product[] }) {
   return <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{items.map(p => (
-    <Link key={p.id} to={`/producto/${p.id}`} className="overflow-hidden rounded-xl border border-tinta/15 bg-white">
+    <Link key={p.id} to={`/producto/${p.id}`} className="tarjeta overflow-hidden rounded-2xl border border-tinta/10 bg-white">
       {p.image_url && <img src={p.image_url} alt={p.name} loading="lazy" className="aspect-square w-full object-cover" />}
       <div className="p-3">
         <span className="inline-block rounded bg-limon px-2 font-display text-lg font-extrabold">{soles(p.price)}</span>

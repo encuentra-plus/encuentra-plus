@@ -9,10 +9,23 @@ import { useQuery } from '../hooks/useQuery';
 export function Inicio() {
   const camps = useQuery<{ id: number; title: string; body: string }[]>(campanasActivas, []);
   const q = useQuery<Product[]>(productos.recientes, []);
+  const cats = useQuery<Category[]>(productos.categorias, []);
   return <>
-    <h1>Encuentra y compara en Sullana</h1>
-    <p className="mb-3">Emprendedores, negocios del barrio y cosas que ya no usas.</p>
-    <Link to="/catalogo" className="btn inline-block">Buscar productos</Link>
+    <section className="portada entrada">
+      <h1>Encuentra y compara <span className="brillo">en Sullana</span></h1>
+      <p>Emprendedores, negocios del barrio y cosas que ya no usas.</p>
+      <div className="acciones">
+        <Link to="/catalogo" className="accion principal">Buscar productos</Link>
+        <Link to="/vender" className="accion">Quiero vender</Link>
+      </div>
+    </section>
+    {cats.data && <div className="cinta"><div>{[0, 1].flatMap(copia => cats.data!.map(c =>
+      <Link key={`${copia}-${c.id}`} to={`/catalogo?cat=${c.id}`} aria-hidden={copia === 1} tabIndex={copia === 1 ? -1 : 0}>{c.name}</Link>))}</div></div>}
+    <div className="pasos">
+      <div className="paso"><h3>Publica</h3><p>Sube tu producto con foto, precio y stock.</p></div>
+      <div className="paso"><h3>Compara</h3><p>Mira quién ofrece el mejor precio.</p></div>
+      <div className="paso"><h3>Conversa</h3><p>Escribe al vendedor por el chat privado.</p></div>
+    </div>
     {camps.data?.map(c => <div key={c.id} className="caja mt-3 border-l-8 border-l-limon"><h3>{c.title}</h3><p>{c.body}</p></div>)}
     <h2>Recién publicados</h2>
     <Estado q={q} vacio="Todavía no hay productos. Publica el primero desde Vender." />

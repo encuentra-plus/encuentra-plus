@@ -12,3 +12,33 @@ input[type=checkbox] { @apply w-auto; }
 .btn { @apply rounded-lg bg-hoja px-4 py-2 font-semibold text-white cursor-pointer disabled:opacity-50; }
 .btn2 { @apply rounded-lg border border-tinta/30 bg-white px-3 py-1.5 cursor-pointer; }
 .caja { @apply rounded-xl border border-tinta/15 bg-white p-4 mb-3; }
+
+/* ---- Diseño con movimiento ---- */
+.cabecera { position: sticky; top: 0; z-index: 20; background: rgb(11 20 32 / .88); backdrop-filter: blur(14px); color: #fff; }
+.portada { position: relative; overflow: hidden; border-radius: 28px; padding: 40px 24px; color: #fff; background: #0b1420; isolation: isolate; }
+.portada::before, .portada::after { content: ""; position: absolute; z-index: -1; width: 420px; height: 420px; border-radius: 50%; filter: blur(70px); opacity: .65; animation: flotar 11s ease-in-out infinite alternate; }
+.portada::before { background: #12b886; top: -180px; left: -120px; }
+.portada::after { background: #7c5cff; bottom: -220px; right: -100px; animation-delay: -5s; }
+.portada h1 { font-size: clamp(2.3rem, 8vw, 4.2rem); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 14px; }
+.brillo { background: linear-gradient(90deg, #f4c430, #ff8a5b, #5ee7c0, #f4c430); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 7s linear infinite; }
+.portada p { max-width: 34rem; font-size: 1.15rem; opacity: .85; margin: 0 0 22px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.accion { display: inline-block; border-radius: 999px; padding: 12px 22px; font-weight: 600; border: 1px solid rgb(255 255 255 / .3); transition: transform .2s, box-shadow .2s; }
+.accion.principal { background: #f4c430; border-color: #f4c430; color: #14271d; }
+.accion:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(0 0 0 / .35); }
+.cinta { overflow: hidden; margin: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.cinta > div { display: flex; width: max-content; animation: deslizar 28s linear infinite; }
+.cinta:hover > div, .cinta:focus-within > div { animation-play-state: paused; }
+.cinta a { margin-right: 10px; white-space: nowrap; border-radius: 999px; background: #fff; border: 1px solid rgb(20 39 29 / .12); padding: 9px 18px; font-weight: 600; }
+.pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
+.paso { border-radius: 20px; padding: 20px; background: #fff; border: 1px solid rgb(20 39 29 / .1); animation: subir .7s ease-out both; transition: transform .25s, box-shadow .25s; }
+.paso:nth-child(2) { animation-delay: .12s; } .paso:nth-child(3) { animation-delay: .24s; }
+.paso:hover, .tarjeta:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgb(11 20 32 / .14); }
+.tarjeta { animation: subir .6s ease-out both; transition: transform .25s, box-shadow .25s; }
+.tarjeta img { transition: transform .5s; } .tarjeta:hover img { transform: scale(1.06); }
+.entrada { animation: subir .6s ease-out both; }
+@keyframes flotar { to { transform: translate(90px, 60px) scale(1.2); } }
+@keyframes brillo { to { background-position: -300% 0; } }
+@keyframes deslizar { to { transform: translateX(-50%); } }
+@keyframes subir { from { opacity: 0; transform: translateY(22px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -21,7 +21,7 @@ export default function App() {
     ...(uid ? [['/vender', 'Vender'], ['/chat', 'Chat'], ['/avisos', 'Avisos'], ['/favoritos', 'Favoritos'], ['/lista', 'Lista'], ['/alertas', 'Alertas'], ['/cuenta', 'Mi cuenta']] : [['/ingresar', 'Ingresar']]),
     ...(admin ? [['/admin', 'Admin']] : [])];
   return <>
-    <header className="bg-tinta text-white">
+    <header className="cabecera">
       <div className="mx-auto max-w-5xl px-4 pt-3">
         <Link to="/" className="font-display text-2xl font-extrabold">ENCUENTRA<span className="text-limon">+</span></Link>
         <nav className="flex gap-4 overflow-x-auto py-2">{links.map(([to, t]) =>
