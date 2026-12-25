@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes, Link, useLocation } from 'react-router-dom';
+import { NavLink, Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './auth';
 import { ContadorAvisos } from './components/ContadorAvisos';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -16,19 +16,30 @@ import Admin from './pages/Admin';
 export default function App() {
   const { uid, admin } = useAuth();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   if (!configured) return <main className="mx-auto max-w-lg p-6"><h1>Falta conectar Supabase</h1><p>Define VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY. Los pasos están en README.md.</p></main>;
   const links = [['/', 'Inicio'], ['/catalogo', 'Catálogo'], ['/comparar', 'Comparar'], ['/publicaciones', 'Publicaciones'], ['/consultas', 'Consultas'],
     ...(uid ? [['/vender', 'Vender'], ['/chat', 'Chat'], ['/avisos', 'Avisos'], ['/favoritos', 'Favoritos'], ['/lista', 'Lista'], ['/alertas', 'Alertas'], ['/cuenta', 'Mi cuenta']] : [['/ingresar', 'Ingresar']]),
     ...(admin ? [['/admin', 'Admin']] : [])];
   return <>
     <header className="cabecera">
-      <div className="mx-auto max-w-5xl px-4 pt-3">
-        <Link to="/" className="font-display text-2xl font-extrabold">ENCUENTRA<span className="text-limon">+</span></Link>
-        <nav className="flex gap-4 overflow-x-auto py-2">{links.map(([to, t]) =>
-          <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `whitespace-nowrap border-b-4 pb-1 ${isActive ? 'border-limon' : 'border-transparent opacity-80'}`}>{t}{to === '/avisos' && uid && <ContadorAvisos uid={uid} />}</NavLink>)}</nav>
+      <div className="fila">
+        <Link to="/" className="logo">ENCUENTRA<span>+</span></Link>
+        <form className="buscador" role="search" onSubmit={e => {
+          e.preventDefault();
+          const texto = String(new FormData(e.currentTarget).get('q') ?? '').trim();
+          navigate(texto ? `/catalogo?q=${encodeURIComponent(texto)}` : '/catalogo');
+        }}>
+          <input name="q" aria-label="Buscar productos" placeholder="¿Qué estás buscando?" />
+          <button>Buscar</button>
+        </form>
+      </div>
+      <div className="barra">
+        <nav>{links.map(([to, t]) =>
+          <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'activo' : '')}>{t}{to === '/avisos' && uid && <ContadorAvisos uid={uid} />}</NavLink>)}</nav>
       </div>
     </header>
-    <main className="mx-auto max-w-5xl p-4">
+    <main className="mx-auto max-w-6xl p-4">
       <ErrorBoundary key={pathname}>
       <Routes>
         <Route path="/" element={<Inicio />} />

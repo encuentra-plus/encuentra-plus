@@ -11,25 +11,36 @@ export function Inicio() {
   const q = useQuery<Product[]>(productos.recientes, []);
   const cats = useQuery<Category[]>(productos.categorias, []);
   return <>
-    <section className="portada entrada">
-      <h1>Encuentra y compara <span className="brillo">en Sullana</span></h1>
+    <section className="portada">
+      {['🛍️', '📱', '👟', '🍲'].map((icono, n) => <span key={icono} aria-hidden="true" className={`flota f${n + 1}`}>{icono}</span>)}
+      <h1>Encuentra y compara <span>en Sullana</span></h1>
       <p>Emprendedores, negocios del barrio y cosas que ya no usas.</p>
       <div className="acciones">
-        <Link to="/catalogo" className="accion principal">Buscar productos</Link>
-        <Link to="/vender" className="accion">Quiero vender</Link>
+        <Link to="/catalogo" className="accion principal">Ver productos</Link>
+        <Link to="/vender" className="accion naranja">Quiero vender</Link>
       </div>
     </section>
+    <div className="ofertas">
+      {([['Comida', 'Antojos cerca de ti', '🍟'], ['Tecnología', 'Lo último en tecnología', '🎧'], ['Segunda mano', 'Dale otra vida a tus cosas', '♻️']] as const).map(([nombre, titulo, icono]) => {
+        const cat = cats.data?.find(c => c.name === nombre);
+        return <Link key={nombre} to={cat ? `/catalogo?cat=${cat.id}` : '/catalogo'} className="oferta"><h3>{titulo}</h3><b>Ver {nombre.toLowerCase()}</b><i aria-hidden="true">{icono}</i></Link>;
+      })}
+    </div>
     {cats.data && <div className="cinta"><div>{[0, 1].flatMap(copia => cats.data!.map(c =>
       <Link key={`${copia}-${c.id}`} to={`/catalogo?cat=${c.id}`} aria-hidden={copia === 1} tabIndex={copia === 1 ? -1 : 0}>{c.name}</Link>))}</div></div>}
-    <div className="pasos">
-      <div className="paso"><h3>Publica</h3><p>Sube tu producto con foto, precio y stock.</p></div>
-      <div className="paso"><h3>Compara</h3><p>Mira quién ofrece el mejor precio.</p></div>
-      <div className="paso"><h3>Conversa</h3><p>Escribe al vendedor por el chat privado.</p></div>
-    </div>
     {camps.data?.map(c => <div key={c.id} className="caja mt-3 border-l-8 border-l-limon"><h3>{c.title}</h3><p>{c.body}</p></div>)}
     <h2>Recién publicados</h2>
     <Estado q={q} vacio="Todavía no hay productos. Publica el primero desde Vender." />
     <Productos items={q.data ?? []} />
+    <section className="porque">
+      <h2>¿Por qué ENCUENTRA+?</h2>
+      <div>
+        <div><h3>Compara precios</h3>Mira quién ofrece el mejor precio antes de comprar.</div>
+        <div><h3>Negocios de aquí</h3>Apoya a emprendedores y tiendas de Sullana.</div>
+        <div><h3>Chat privado</h3>Coordina directamente con el vendedor.</div>
+        <div><h3>Alertas</h3>Te avisamos cuando baje el precio que esperas.</div>
+      </div>
+    </section>
   </>;
 }
 
@@ -43,13 +54,20 @@ export function Catalogo() {
     <h1>Catálogo</h1>
     <div className="caja grid gap-2 md:grid-cols-4">
       <input aria-label="Buscar" placeholder="Buscar producto" value={f.q ?? ''} onChange={e => set('q', e.target.value)} />
-      <select aria-label="Categoría" value={f.cat ?? ''} onChange={e => set('cat', e.target.value)}><option value="">Todas las categorías</option>{cats.data?.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
       <input aria-label="Precio máximo" type="number" min="0" placeholder="Precio máximo" value={f.max ?? ''} onChange={e => set('max', e.target.value)} />
       <select aria-label="Orden" value={f.orden ?? ''} onChange={e => set('orden', e.target.value)}><option value="">Más recientes</option><option value="barato">Menor precio</option><option value="caro">Mayor precio</option></select>
       <label><input type="checkbox" checked={Boolean(f.stock)} onChange={e => set('stock', e.target.checked ? '1' : '')} /> Solo con stock</label>
     </div>
-    <Estado q={q} vacio="No hay productos con esos filtros." />
-    <Productos items={q.data ?? []} />
+    <div className="catalogo">
+      <aside className="lateral" aria-label="Categorías">
+        <button aria-pressed={!f.cat} onClick={() => set('cat', '')}>Todas</button>
+        {cats.data?.map(c => <button key={c.id} aria-pressed={f.cat === String(c.id)} onClick={() => set('cat', String(c.id))}>{c.name}</button>)}
+      </aside>
+      <div>
+        <Estado q={q} vacio="No hay productos con esos filtros." />
+        <Productos items={q.data ?? []} />
+      </div>
+    </div>
   </>;
 }
 
