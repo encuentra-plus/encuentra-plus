@@ -1,4 +1,5 @@
 import * as productos from '../services/productos';
+import { crearPedido } from '../services/pedidos';
 import * as personal from '../services/personal';
 import * as social from '../services/social';
 import { useState } from 'react';
@@ -52,6 +53,18 @@ export default function Producto() {
     <h2>Historial de precios</h2>
     <Estado q={hist} />
     {hist.data?.length ? <Historial datos={hist.data} /> : null}
+    {uid && p.seller_id !== uid && p.stock > 0 && <>
+      <h2>Hacer pedido</h2>
+      <Form button="Enviar pedido" onSave={async f => {
+        const { error } = await crearPedido(id, Number(f.qty), f.note);
+        if (!error) nav('/pedidos');
+        return error;
+      }}>
+        <label>Cantidad<input name="qty" type="number" min="1" max={p.stock} step="1" defaultValue="1" required /></label>
+        <textarea name="note" maxLength={500} placeholder="Nota: color, hora de recojo, etc." />
+        <p className="text-sm">El pago y la entrega se coordinan por el chat. Aquí no se cobra.</p>
+      </Form>
+    </>}
     {uid && <>
       <h2>Alerta de precio</h2>
       <Form button="Avisarme" onSave={async d => (await personal.guardarAlerta(id, Number(d.target))).error}>

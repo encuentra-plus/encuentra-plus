@@ -30,7 +30,7 @@ function Panel({ tab }: { tab: (typeof TABS)[number] }) {
     {!filas.length && <p>Sin registros.</p>}
     {filas.map(f => <div key={f.id} className="caja flex items-center justify-between gap-2">
       {tab === 'Usuarios' && <><span><Link to={`/perfil/${f.id}`}>{(f as Profile).full_name}</Link><small className="block">{f.account_type}{f.suspended && ' · suspendido'} · registrado el {fecha(f.created_at)}{f.zone && ` · ${f.zone}`}</small>
-        <small className="block">{f.businesses ? `Negocio: ${f.businesses.name}${f.businesses.whatsapp ? ` · WhatsApp ${f.businesses.whatsapp}` : ''}${f.businesses.address ? ` · ${f.businesses.address}` : ''}` : 'Sin datos de negocio'}</small></span>
+        <small className="block">{f.businesses ? `Negocio: ${f.businesses.name}${f.businesses.address ? ` · ${f.businesses.address}` : ''}` : 'Sin datos de negocio'}</small></span>
         {f.id !== uid && boton(f.suspended ? 'Activar' : 'Suspender', () => run(servicio.suspender(f.id, !f.suspended)))}</>}
       {tab === 'Productos' && <><span>{(f as Product).name}<small className="block">{soles(f.price)} · stock {f.stock}</small></span>
         {boton(f.hidden ? 'Mostrar' : 'Ocultar', () => run(servicio.ocultar('product', f.id, !f.hidden)))}</>}

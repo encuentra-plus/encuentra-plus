@@ -12,6 +12,8 @@
 | Publicar, editar, eliminar, stock y fotos | `pages/MisProductos.tsx` |
 | Publicaciones, consultas, comentarios, respuestas | `pages/Muro.tsx` |
 | Chat privado en vivo | `pages/Chat.tsx` |
+| Tiendas con logo | `pages/Tiendas.tsx` |
+| Pedidos con notificaciones (sin pagos) | `pages/Pedidos.tsx`, SQL |
 | Notificaciones con contador, favoritos, listas, alertas | `pages/Personal.tsx` |
 | Admin: estadísticas, usuarios, productos, publicaciones, reportes, campañas, actividad | `pages/Admin.tsx` |
 

@@ -4,7 +4,7 @@ Mercado y comparador de precios para Sullana. React, TypeScript, Vite, Tailwind 
 
 ## 1. Crear la base de datos (Supabase)
 1. Crea un proyecto en https://supabase.com.
-2. En **SQL Editor**, ejecuta en orden los tres archivos de `supabase/migrations/` (uno por uno).
+2. En **SQL Editor**, ejecuta en orden los archivos de `supabase/migrations/` (uno por uno).
 3. En **Project Settings → API** copia la *Project URL* y la clave pública (*anon* o *publishable*).
    **Nunca** uses la clave `service_role` o `secret` en esta web.
 

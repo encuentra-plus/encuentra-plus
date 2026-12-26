@@ -1,6 +1,6 @@
 import { supabase } from '../lib/supabase';
 
-export type NegocioDatos = { name: string; description: string; address: string; hours: string; whatsapp: string | null };
+export type NegocioDatos = { name: string; description: string; address: string; hours: string; logo_url?: string };
 export type PerfilDatos = { full_name: string; account_type: string; zone: string; bio: string };
 
 export const sesionActual = () => supabase.auth.getSession();
@@ -19,5 +19,6 @@ export const perfil = (id: string) => supabase.from('profiles').select('*').eq('
 export const esAdmin = (id: string) => supabase.from('admins').select('user_id').eq('user_id', id).maybeSingle();
 export const guardarPerfil = (id: string, d: PerfilDatos) => supabase.from('profiles').update(d).eq('id', id);
 export const negocio = (owner: string) => supabase.from('businesses').select('*').eq('owner_id', owner).maybeSingle();
+export const tiendas = () => supabase.from('businesses').select('*').order('name').limit(200);
 export const crearNegocio = (d: NegocioDatos) => supabase.from('businesses').insert(d);
 export const editarNegocio = (owner: string, d: NegocioDatos) => supabase.from('businesses').update(d).eq('owner_id', owner);

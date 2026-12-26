@@ -12,14 +12,16 @@ import Muro from './pages/Muro';
 import Chat from './pages/Chat';
 import { Favoritos, Lista, Alertas, Avisos } from './pages/Personal';
 import Admin from './pages/Admin';
+import Pedidos from './pages/Pedidos';
+import Tiendas from './pages/Tiendas';
 
 export default function App() {
   const { uid, admin } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   if (!configured) return <main className="mx-auto max-w-lg p-6"><h1>Falta conectar Supabase</h1><p>Define VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY. Los pasos están en README.md.</p></main>;
-  const links = [['/', 'Inicio'], ['/catalogo', 'Catálogo'], ['/comparar', 'Comparar'], ['/publicaciones', 'Publicaciones'], ['/consultas', 'Consultas'],
-    ...(uid ? [['/vender', 'Vender'], ['/chat', 'Chat'], ['/avisos', 'Avisos'], ['/favoritos', 'Favoritos'], ['/lista', 'Lista'], ['/alertas', 'Alertas'], ['/cuenta', 'Mi cuenta']] : [['/ingresar', 'Ingresar']]),
+  const links = [['/', 'Inicio'], ['/catalogo', 'Catálogo'], ['/tiendas', 'Tiendas'], ['/comparar', 'Comparar'], ['/publicaciones', 'Publicaciones'], ['/consultas', 'Consultas'],
+    ...(uid ? [['/vender', 'Vender'], ['/pedidos', 'Pedidos'], ['/chat', 'Chat'], ['/avisos', 'Avisos'], ['/favoritos', 'Favoritos'], ['/lista', 'Lista'], ['/alertas', 'Alertas'], ['/cuenta', 'Mi cuenta']] : [['/ingresar', 'Ingresar']]),
     ...(admin ? [['/admin', 'Admin']] : [])];
   return <>
     <header className="cabecera">
@@ -47,6 +49,9 @@ export default function App() {
         <Route path="/comparar" element={<Comparar />} />
         <Route path="/producto/:id" element={<Producto />} />
         <Route path="/perfil/:id" element={<Perfil />} />
+        <Route path="/tienda/:id" element={<Perfil />} />
+        <Route path="/tiendas" element={<Tiendas />} />
+        <Route path="/pedidos" element={<Privado><Pedidos /></Privado>} />
         <Route path="/publicaciones" element={<Muro key="p" kind="publicacion" />} />
         <Route path="/consultas" element={<Muro key="c" kind="consulta" />} />
         <Route path="/ingresar" element={<Ingresar />} />
