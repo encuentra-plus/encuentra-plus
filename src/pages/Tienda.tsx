@@ -44,6 +44,21 @@ export function Inicio() {
   </>;
 }
 
+/** Muestra quién ofrece el precio más bajo para lo que se está buscando. */
+function MasBarato({ texto }: { texto: string }) {
+  const q = useQuery<Product[]>(() => productos.comparables(texto), [texto]);
+  const p = q.data?.find(x => x.stock > 0);
+  if (!p) return null;
+  return <div className="caja border-l-8 border-l-limon" role="status">
+    <p>El precio más bajo para «{texto}» está en <b>{p.profiles?.full_name}</b>: <span className="precio">{soles(p.price)}</span></p>
+    <p>{p.name}</p>
+    <div className="mt-2 flex flex-wrap gap-2">
+      <Link className="btn" to={`/producto/${p.id}`}>Ver producto</Link>
+      <Link className="btn2" to={`/comparar?q=${encodeURIComponent(texto)}`}>Comparar todos</Link>
+    </div>
+  </div>;
+}
+
 export function Catalogo() {
   const [params, setParams] = useSearchParams();
   const f = Object.fromEntries(params) as Record<string, string | undefined>;
@@ -64,6 +79,7 @@ export function Catalogo() {
         {cats.data?.map(c => <button key={c.id} aria-pressed={f.cat === String(c.id)} onClick={() => set('cat', String(c.id))}>{c.name}</button>)}
       </aside>
       <div>
+        {f.q?.trim() && <MasBarato texto={f.q.trim()} />}
         <Estado q={q} vacio="No hay productos con esos filtros." />
         <Productos items={q.data ?? []} />
       </div>

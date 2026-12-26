@@ -2,7 +2,7 @@ import { supabase } from '../lib/supabase';
 
 export const estadisticas = () => supabase.rpc('admin_stats');
 export const listar = (tabla: 'profiles' | 'products' | 'posts' | 'reports' | 'campaigns' | 'activity') =>
-  supabase.from(tabla).select('*').order('created_at', { ascending: false }).limit(100);
+  supabase.from(tabla).select(tabla === 'profiles' ? '*, businesses(*)' : '*').order('created_at', { ascending: false }).limit(100);
 export const suspender = (target: string, value: boolean) => supabase.rpc('admin_suspend', { target, value });
 export const ocultar = (kind: 'product' | 'post', target: number, value: boolean) => supabase.rpc('admin_hide', { kind, target, value });
 export const resolverReporte = (id: number) => supabase.from('reports').update({ status: 'resuelto' }).eq('id', id);
